@@ -58,7 +58,9 @@ func NewBridges(d, tf, bf string) *Bridges {
 			if _, err := os.Stat(fpath); os.IsNotExist(err) {
 				tapChan <- tapName
 			} else if err != nil {
-				log.Fatal("unable to stat file -- %v %v", fpath, err)
+				// stop generating names, receivers get "" from the closed channel
+				log.Error("unable to stat file -- %v %v", fpath, err)
+				return
 			}
 
 		}
